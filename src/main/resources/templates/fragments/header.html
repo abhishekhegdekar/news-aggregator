@@ -4,7 +4,12 @@
 <header th:fragment="header">
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container-fluid">
-            <a class="navbar-brand" th:href="@{/}">News Aggregator</a>
+            <!-- === LOGO ADDED HERE === -->
+            <!-- This replaces the "News Aggregator" text with your logo image -->
+            <a class="navbar-brand" th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="PSNEWS Logo" style="height: 40px;">
+            </a>
+            
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -20,7 +25,6 @@
                             Categories
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
-                            <!-- This loop dynamically creates a link for each category in your Category enum -->
                             <li th:each="cat : ${T(com.example.newsaggregator.model.Category).values()}">
                                 <a class="dropdown-item text-capitalize" th:href="@{'/trending/' + ${cat.name()}}" th:text="${cat.name().toLowerCase()}"></a>
                             </li>
