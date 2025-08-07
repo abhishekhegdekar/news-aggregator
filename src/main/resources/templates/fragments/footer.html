@@ -1,8 +1,23 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <body>
-<footer th:fragment="footer" class="bg-dark text-white text-center p-3 mt-auto fixed-bottom">
-    <div class="container"> &copy; 2025 News Aggregator </div>
+
+<footer th:fragment="footer" class="bg-dark text-white text-center p-3 mt-5">
+    <div class="container">
+        <!-- Social Media Links with Icons -->
+        <div class="mb-2">
+            <a href="www.linkedin.com/in/abhishek-hegdekar" target="_blank" class="text-white mx-2">
+                <i class="fab fa-linkedin fa-lg"></i>
+            </a>
+            <a href="https://github.com/abhishekhegdekar" target="_blank" class="text-white mx-2">
+                <i class="fab fa-github fa-lg"></i>
+            </a>
+        </div>
+        
+        <!-- Copyright Notice -->
+        &copy; 2025 News Aggregator
+    </div>
 </footer>
+
 </body>
 </html>
