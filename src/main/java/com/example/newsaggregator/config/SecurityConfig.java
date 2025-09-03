@@ -25,9 +25,10 @@ public class SecurityConfig {
                         authorize.requestMatchers(
                                         "/", "/home", "/register/**", "/login/**", "/auth/**",
                                         "/forgot-password/**", "/reset-password/**", "/error",
-                                        "/trending/**", "/webjars/**", "/css/**", "/js/**", "/images/**"
+                                        "/trending/**", "/webjars/**", "/css/**", "/js/**", "/images/**", "/uploads/**", "/posts"
                                 ).permitAll()
                                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                                .requestMatchers("/posts/new", "/posts/{id}/edit", "/posts/{id}/delete", "/posts/{id}").authenticated()
                                 .anyRequest().authenticated()
                 ).formLogin(
                         form -> form
